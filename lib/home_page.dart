@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
-import 'src/question_list.dart';
-import 'src/today_question_dialog.dart';
-import 'src/weather/weather_api.dart';
-import 'src/weather/weather_function.dart'; // FuncWeather 정의 파일
-import 'widgets/lilac_character.dart'; //라일락 파일
+import '../src/question_repository.dart';
+import '../src/question_list.dart';
+import '../src/today_question_dialog.dart';
+import '../src/weather/weather_api.dart';
+import '../src/weather/weather_function.dart';
+
 
 
 class HomePage extends StatelessWidget {

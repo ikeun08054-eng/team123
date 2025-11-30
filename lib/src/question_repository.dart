@@ -1,3 +1,4 @@
+// lib/src/question_repository.dart
 import 'package:shared_preferences/shared_preferences.dart';
 
 class QuestionRepository {
@@ -26,27 +27,22 @@ class QuestionRepository {
 
   /// 질문 번호 가져오기
   ///
-  /// ⭐ 핵심 기능:
-  /// - 오늘 6시 이전이라면 ‘어제 질문’을 유지
-  /// - 오늘 6시 이후라면 저장된 최신 index 사용
+  /// - 아직 오늘 오전 6시 전이면: 이전 질문 유지
+  /// - 오늘 6시 이후면: 저장된 index 그대로 사용
   static Future<int> getQuestionIndex() async {
     final prefs = await SharedPreferences.getInstance();
     int index = prefs.getInt(_keyQuestionIndex) ?? 0;
 
     DateTime? lastAnswer = await getLastAnswerTime();
-
     if (lastAnswer == null) {
       return index;
     }
 
-    // 오늘 아침 6시 시간 생성
     final now = DateTime.now();
     final today6AM = DateTime(now.year, now.month, now.day, 6, 0, 0);
 
-    // 마지막 답변 날짜가 "오늘 before 6시"면 → 기존 질문 유지
-    // 마지막 답변 날짜가 "어제"고 지금이 아직 6시 전이면 → 기존 질문 유지
-    // 즉, 지금 시간이 오늘 6시 지나기 전이면 새로운 질문 나오면 안 된다
     if (now.isBefore(today6AM)) {
+      // 6시 전이면 아직 어제 질문 유지
       return index - 1 < 0 ? 0 : index - 1;
     }
 

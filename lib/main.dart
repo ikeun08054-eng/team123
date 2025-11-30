@@ -1,7 +1,11 @@
 // main.dart
-import 'package:flutter/material.dart';
-import 'home_page.dart';
-import 'src/setting_menu.dart/setting_function.dart'; // SettingsPage 임포트
+import 'src/question_repository.dart';
+import 'src/question_list.dart';
+import 'src/today_question_dialog.dart';
+import 'src/weather/weather_api.dart';
+import 'src/weather/weather_function.dart';
+import 'widgets/home_page.dart';
+
 
 void main() => runApp(const LilacApp());
 
